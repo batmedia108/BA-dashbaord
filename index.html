@@ -1,0 +1,233 @@
+﻿<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bhakti Academy Toronto</title>
+<style>
+:root{color-scheme:light dark;--color-fg:#1c2a30;--color-fg-muted:#5d6b72;--color-bg:#ffffff;--color-panel:#ffffff;--color-border-line:#e3e0d8;--cds-chart-grid:#ebe8e0;--cds-text-secondary:#5d6b72;--cds-font-weight-medium:600;--font-anthropic-serif:Georgia,'Times New Roman',serif}
+@media(prefers-color-scheme:dark){:root{--color-fg:#ecebe6;--color-fg-muted:#a4aeb3;--color-bg:#161b1e;--color-panel:#1f262a;--color-border-line:#333c41;--cds-chart-grid:#2b3236;--cds-text-secondary:#a4aeb3}}
+html,body{margin:0}body{background:var(--color-bg);color:var(--color-fg);font:14px/1.45 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:20px max(16px,env(safe-area-inset-left)) 40px max(16px,env(safe-area-inset-right))}
+[hidden]{display:none!important}
+</style>
+
+
+<style>
+.ba{--or:#e8801f;--tl:#14506a;--tx:#14506a;--sand:#faf3e8;display:flex;flex-direction:column;gap:28px;max-width:760px;margin:0 auto}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .ba{--tx:#7cc0dc;--sand:#2a2218}}
+:root[data-theme="dark"] .ba{--tx:#7cc0dc;--sand:#2a2218}
+.ba *{box-sizing:border-box}
+.ba .top{display:flex;flex-direction:column;gap:14px}
+.ba .brand{align-self:flex-start;border-radius:14px;padding:0}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .ba .logo{filter:brightness(1.3) saturate(1.05)}}:root[data-theme="dark"] .ba .logo{filter:brightness(1.3) saturate(1.05)}.ba .logo{display:block;width:240px;max-width:100%;height:auto}
+.ba .chips{display:flex;flex-wrap:wrap;gap:8px}
+.ba .chip,.ba .seg{font:inherit;font-size:14px;color:var(--color-fg);background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:99px;padding:7px 15px;cursor:pointer;min-height:36px}
+.ba .chip.on{background:var(--tl);color:#fff;border-color:var(--tl)}
+.ba .seg{padding:5px 12px;font-size:13px}
+.ba .seg.on{background:var(--or);color:#fff;border-color:var(--or)}
+.ba .chip:focus-visible,.ba .seg:focus-visible,.ba select:focus-visible,.ba input:focus-visible,.ba .prow:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.ba section{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ba .sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px;border-bottom:2px solid var(--or);padding-bottom:6px}
+.ba .sh.t{border-color:var(--tl)}
+.ba h2{font-family:var(--font-anthropic-serif);font-weight:400;font-size:24px;margin:0;color:var(--tx)}
+.ba h3{font-size:15px;font-weight:var(--cds-font-weight-medium);margin:0}
+.ba .sub{color:var(--color-fg-muted);font-size:13px;margin:0}
+.ba select,.ba input[type=search]{font:inherit;font-size:14px;min-height:36px;color:var(--color-fg);background-color:var(--color-panel);border:1px solid var(--color-border-line);border-radius:8px;padding:4px 10px;max-width:100%}
+.ba input[type=search]{width:100%}
+.ba .hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:640px){.ba .hero{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ba .tile{border-radius:14px;padding:16px;min-width:0;color:#fff}
+.ba .tile .n{font-family:var(--font-anthropic-serif);font-size:38px;line-height:1.05;display:block;font-variant-numeric:tabular-nums}
+.ba .tile .l{font-size:13px;font-weight:var(--cds-font-weight-medium);display:block;margin-bottom:4px;opacity:.95}
+.ba .tile .s{font-size:12px;opacity:.9;display:block;margin-top:4px}
+.ba .tile.a{background:#14506a}.ba .tile.b{background:#e8801f}.ba .tile.c{background:#1d7a8c}.ba .tile.d{background:#b8611a}
+.ba .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:12px;padding:14px;min-width:0}
+.ba .cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px}
+.ba .cell{background:var(--sand);border-radius:10px;padding:10px;min-width:0}
+.ba .cell b{display:block;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--tx)}
+.ba .cell span{font-size:12px;color:var(--color-fg-muted)}
+.ba .chart{min-height:200px}.ba .chart svg{display:block;width:100%;height:auto}
+.ba .segs{display:flex;gap:6px;flex-wrap:wrap}
+.ba .prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;padding:10px 8px;border-radius:10px;cursor:pointer;border:1px solid transparent}
+.ba .prow.on{background:var(--sand);border-color:var(--or)}
+.ba .pn{font-weight:var(--cds-font-weight-medium)}.ba .pv{font-variant-numeric:tabular-nums;text-align:right}
+.ba .pm{grid-column:1/3;color:var(--color-fg-muted);font-size:12px}
+.ba .meter{grid-column:1/3;height:6px;border-radius:3px;background:var(--color-border-line);overflow:hidden}
+.ba .meter i{display:block;height:100%;background:var(--or)}
+.ba .scroll{overflow-x:auto}
+.ba table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.ba th{text-align:right;font-size:12px;color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium);padding:6px 8px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.ba td{text-align:right;padding:8px;border-bottom:1px solid var(--color-border-line)}
+.ba th:first-child,.ba td:first-child{text-align:left}
+.ba .person{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;padding:10px 2px;border-bottom:1px solid var(--color-border-line)}
+.ba .person .who{min-width:0}.ba .person .nm{font-weight:var(--cds-font-weight-medium);overflow-wrap:anywhere}
+.ba .person .sn{font-size:12px;color:var(--color-fg-muted)}
+.ba .badges{display:flex;gap:6px;flex-wrap:wrap}
+.ba .bd{font-size:11px;padding:2px 9px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.ba .bd.cur{color:#1d7a5a}.ba .bd.for{color:var(--color-fg-muted)}.ba .bd.nl{color:var(--color-fg-muted);border-style:dashed}
+.ba .bd.ini{color:#b8611a;background:color-mix(in srgb,#e8801f 14%,transparent)}.ba .bd.shl{color:var(--tx)}.ba .bd.asp{color:#8a5aa0}
+.ba .pick{margin:0;font-size:13px;font-weight:600;color:var(--tx);letter-spacing:.04em;text-transform:uppercase}.ba .pchips{display:flex;flex-wrap:wrap;gap:8px}.ba .pc{font:inherit;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;min-height:52px;padding:8px 14px;border-radius:12px;border:2px solid var(--color-border-line);background:var(--color-panel);color:var(--color-fg);cursor:pointer}.ba .pc .pcn{font-size:14px;font-weight:600}.ba .pc .pcv{font-size:12px;color:var(--color-fg-muted)}.ba .pc:hover{border-color:var(--or)}.ba .pc.on{background:var(--or);border-color:var(--or);color:#fff}.ba .pc.on .pcv{color:#fff;opacity:.9}.ba .pc:focus-visible{outline:2px solid var(--tl);outline-offset:2px}.ba .empty{text-align:center;color:var(--color-fg-muted)}
+.ba details{color:var(--color-fg-muted);font-size:13px}.ba details ul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+</style></head><body>
+<div class="ba">
+<div class="top">
+<div class="brand"><img class="logo" src="ba-logo.png" alt="Bhakti Academy"></div>
+<p class="sub"><b>Toronto</b></p>
+</div>
+<div id="body" style="display:contents">
+<section>
+<div class="sh"><h2 id="glance-h">At a glance</h2><p class="sub">2026 so far</p></div>
+<div class="hero" data-draw="hero" data-source="programs months people"></div>
+</section>
+<section>
+<div class="sh"><h2 id="month-h">Month by month</h2>
+<label class="sub">Month <select class="dash-select" id="monthsel" data-draw="monthsel" aria-label="Month" data-source="months"></select></label></div>
+<div class="cells" data-draw="monthcard" data-source="programs months"></div>
+<div class="card">
+<div class="segs" id="metrics" role="group" aria-label="Measure">
+<button class="seg on" type="button" data-metric="attendees">Attendance</button>
+<button class="seg" type="button" data-metric="events">Events</button>
+<button class="seg" type="button" data-metric="books">Books</button>
+<button class="seg" type="button" data-metric="residents">Residents</button>
+</div>
+<div class="chart" data-draw="trend" data-source="programs months" role="img" aria-label="Month by month chart">—</div>
+<p class="sub">Tap a bar to pick the month. n/r means not reported. Residents is the count in each monthly report.</p>
+</div>
+<div class="card scroll"><table><thead><tr><th>Month</th><th>Events</th><th>Attendance</th><th>Per event</th><th>Books</th><th>Residents</th></tr></thead>
+<tbody data-draw="monthly" data-source="programs months"></tbody></table></div>
+</section>
+<section>
+<div class="sh"><h2 id="prog-h">Programs</h2><p class="sub">2026 so far</p></div>
+<p class="pick">Choose a program</p>
+<div class="pchips" data-draw="progchips" data-source="programs" role="group" aria-label="Choose a program"></div>
+<div class="card" data-draw="progdetail" data-source="programs"></div>
+</section>
+<section>
+<div class="sh t"><h2 id="people-h">People</h2><p class="sub">Everyone on record</p></div>
+<div class="cells" data-draw="pstats" data-source="people"></div>
+<div class="chips" id="pstatus" role="group" aria-label="Status">
+<button class="chip on" type="button" data-status="all">Everyone</button>
+<button class="chip" type="button" data-status="Current">Living here</button>
+<button class="chip" type="button" data-status="Former">Past residents</button>
+</div>
+<div class="chips" id="pstage" role="group" aria-label="Stage">
+<button class="chip on" type="button" data-stage="all">Any stage</button>
+<button class="chip" type="button" data-stage="Initiated">Initiated</button>
+<button class="chip" type="button" data-stage="Sheltered">Sheltered</button>
+<button class="chip" type="button" data-stage="Aspiring">Aspiring</button>
+</div>
+<input type="search" id="pq" placeholder="Search by name" aria-label="Search by name">
+<div class="card" data-draw="plist" data-source="people"></div>
+</section>
+<details id="notes"><summary>Notes on the numbers</summary>
+<ul>
+<li>Programs and books come from the Toronto monthly reports, January to September 2026. There is no June report yet, so June shows as not reported.</li>
+<li>Attendance counts visits, not unique people. Kirtan Sanga attendance was not recorded in January and February.</li>
+<li>August Meditation Party attendance (34) is the report total of 239 minus the other programs, because the report text was unclear.</li>
+<li>March shows 37 books against 169 in February and April. Worth checking against the source.</li>
+<li>People come from the BA Residents sheet. It lists 21 as current, while the August report says 17 residents, so the two may count different groups.</li>
+<li>Three initiated people appear only in the Initiated/Sheltered/Aspiring document, not the sheet. Their status shows as not listed.</li>
+<li>Sheltered and aspiring stages follow the sheet. The document differs for a couple of people (for example Monil).</li>
+<li>Dates of birth are in the source sheet but left out here.</li>
+</ul></details>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>
+const DATA={programs:[{"city":"Toronto","month":"2026-01","program":"BYS","events":2,"attendees":14,"books":null},{"city":"Toronto","month":"2026-01","program":"MP","events":3,"attendees":50,"books":null},{"city":"Toronto","month":"2026-01","program":"DD","events":2,"attendees":35,"books":null},{"city":"Toronto","month":"2026-01","program":"BYC","events":0,"attendees":0,"books":null},{"city":"Toronto","month":"2026-01","program":"IKS","events":3,"attendees":null,"books":null},{"city":"Toronto","month":"2026-02","program":"BYS","events":5,"attendees":24,"books":null},{"city":"Toronto","month":"2026-02","program":"MP","events":4,"attendees":102,"books":6},{"city":"Toronto","month":"2026-02","program":"DD","events":5,"attendees":48,"books":5},{"city":"Toronto","month":"2026-02","program":"IKS","events":5,"attendees":null,"books":null},{"city":"Toronto","month":"2026-03","program":"BYS","events":4,"attendees":20,"books":null},{"city":"Toronto","month":"2026-03","program":"BYC","events":3,"attendees":2,"books":null},{"city":"Toronto","month":"2026-03","program":"MP","events":3,"attendees":70,"books":13},{"city":"Toronto","month":"2026-03","program":"DD","events":3,"attendees":59,"books":7},{"city":"Toronto","month":"2026-03","program":"IKS","events":2,"attendees":45,"books":5},{"city":"Toronto","month":"2026-04","program":"BYS","events":5,"attendees":50,"books":9},{"city":"Toronto","month":"2026-04","program":"BYC","events":0,"attendees":0,"books":null},{"city":"Toronto","month":"2026-04","program":"MP","events":3,"attendees":125,"books":11},{"city":"Toronto","month":"2026-04","program":"DD","events":2,"attendees":33,"books":3},{"city":"Toronto","month":"2026-04","program":"IKS","events":3,"attendees":80,"books":0},{"city":"Toronto","month":"2026-05","program":"BYS","events":4,"attendees":54,"books":12},{"city":"Toronto","month":"2026-05","program":"BYC","events":2,"attendees":8,"books":2},{"city":"Toronto","month":"2026-05","program":"MP","events":3,"attendees":87,"books":8},{"city":"Toronto","month":"2026-05","program":"SLF","events":1,"attendees":12,"books":0},{"city":"Toronto","month":"2026-05","program":"IKS","events":1,"attendees":20,"books":0},{"city":"Toronto","month":"2026-07","program":"BYS","events":5,"attendees":27,"books":null},{"city":"Toronto","month":"2026-07","program":"BYC","events":3,"attendees":37,"books":null},{"city":"Toronto","month":"2026-07","program":"MP","events":2,"attendees":11,"books":null},{"city":"Toronto","month":"2026-07","program":"IKS","events":2,"attendees":150,"books":null},{"city":"Toronto","month":"2026-07","program":"SK","events":1,"attendees":null,"books":null},{"city":"Toronto","month":"2026-08","program":"BYS","events":4,"attendees":43,"books":null},{"city":"Toronto","month":"2026-08","program":"BYC","events":0,"attendees":0,"books":null},{"city":"Toronto","month":"2026-08","program":"MP","events":2,"attendees":34,"books":null},{"city":"Toronto","month":"2026-08","program":"IKS","events":10,"attendees":162,"books":null},{"city":"Toronto","month":"2026-08","program":"SK","events":5,"attendees":null,"books":null},{"city":"Toronto","month":"2026-09","program":"BYS","events":4,"attendees":12,"books":3},{"city":"Toronto","month":"2026-09","program":"BYC","events":3,"attendees":19,"books":5},{"city":"Toronto","month":"2026-09","program":"MP","events":2,"attendees":39,"books":1},{"city":"Toronto","month":"2026-09","program":"IKS","events":1,"attendees":30,"books":0}],months:[{"city":"Toronto","month":"2026-01","books":104,"sb_sets":null,"residents":14},{"city":"Toronto","month":"2026-02","books":169,"sb_sets":null,"residents":13},{"city":"Toronto","month":"2026-03","books":37,"sb_sets":null,"residents":13},{"city":"Toronto","month":"2026-04","books":169,"sb_sets":null,"residents":13},{"city":"Toronto","month":"2026-05","books":121,"sb_sets":7,"residents":13},{"city":"Toronto","month":"2026-07","books":138,"sb_sets":15,"residents":16},{"city":"Toronto","month":"2026-08","books":313,"sb_sets":58,"residents":17},{"city":"Toronto","month":"2026-09","books":88,"sb_sets":122,"residents":null}],people:[{"city":"Toronto","name":"Abhinav Meda","spiritual_name":"","status":"Former","stage":"Sheltered","initiation_type":""},{"city":"Toronto","name":"Alex","spiritual_name":"","status":"Current","stage":"","initiation_type":""},{"city":"Toronto","name":"Alexandre Malboeuf","spiritual_name":"","status":"Former","stage":"Initiated","initiation_type":"Harinam"},{"city":"Toronto","name":"Antariksh","spiritual_name":"Ananda Das","status":"Former","stage":"Initiated","initiation_type":"Harinam"},{"city":"Toronto","name":"Arjun Krishna Penate","spiritual_name":"","status":"Former","stage":"Initiated","initiation_type":"Brahmin"},{"city":"Toronto","name":"Arpan Rana","spiritual_name":"Amala Harinam Das","status":"Current","stage":"Initiated","initiation_type":"Brahmin"},{"city":"Toronto","name":"Aryan Singh","spiritual_name":"","status":"Current","stage":"Sheltered","initiation_type":""},{"city":"Toronto","name":"Aryan Kapahi","spiritual_name":"","status":"Former","stage":"","initiation_type":""},{"city":"Toronto","name":"Ashvin Sharma","spiritual_name":"","status":"Former","stage":"","initiation_type":""},{"city":"Toronto","name":"Camille Berard","spiritual_name":"Kunti DD","status":"Former","stage":"Initiated","initiation_type":"Brahmin"},{"city":"Toronto","name":"Chandan Banka","spiritual_name":"","status":"Former","stage":"","initiation_type":""},{"city":"Toronto","name":"Christopher J. Arcuri","spiritual_name":"","status":"Former","stage":"","initiation_type":""},{"city":"Toronto","name":"Curtis Taylor","spiritual_name":"","status":"Former","stage":"","initiation_type":""},{"city":"Toronto","name":"Devanshi","spiritual_name":"Damayanti DD","status":"Current","stage":"Initiated","initiation_type":"Harinam"},{"city":"Toronto","name":"Dhara Hazariwala","spiritual_name":"","status":"Former","stage":"Sheltered","initiation_type":""},{"city":"Toronto","name":"Dhruv Bhatt","spiritual_name":"","status":"Former","stage":"","initiation_type":""},{"city":"Toronto","name":"Diksha","spiritual_name":"","status":"Former","stage":"","initiation_type":""},{"city":"Toronto","name":"Dinal Patel","spiritual_name":"Dina Tarini DD","status":"Former","stage":"Initiated","initiation_type":"Harinam"},{"city":"Toronto","name":"Emmanuelle Salvador","spiritual_name":"","status":"Former","stage":"","initiation_type":""},{"city":"Toronto","name":"Gabriel Glendon","spiritual_name":"","status":"Former","stage":"","initiation_type":""},{"city":"Toronto","name":"Guneev","spiritual_name":"Gunja Mala Devi Dasi","status":"Former","stage":"Initiated","initiation_type":"Harinam"},{"city":"Toronto","name":"Himanshu Grover","spiritual_name":"","status":"Former","stage":"Sheltered","initiation_type":""},{"city":"Toronto","name":"Ishaan Narendra Shetty","spiritual_name":"","status":"Current","stage":"Sheltered","initiation_type":""},{"city":"Toronto","name":"Jay Das","spiritual_name":"Jiva Doya Das","status":"Current","stage":"Initiated","initiation_type":"Harinam"},{"city":"Toronto","name":"Jayesh","spiritual_name":"Jagat Atma Shyam Das","status":"Former","stage":"Initiated","initiation_type":"Harinam"},{"city":"Toronto","name":"John Bauld","spiritual_name":"Maha Deva","status":"Former","stage":"Initiated","initiation_type":""},{"city":"Toronto","name":"Kajol Rana","spiritual_name":"Krishna loka DD","status":"Former","stage":"Initiated","initiation_type":"Harinam"},{"city":"Toronto","name":"Kiran","spiritual_name":"","status":"Former","stage":"","initiation_type":""},{"city":"Toronto","name":"Leonid Rybkin","spiritual_name":"","status":"Former","stage":"","initiation_type":""},{"city":"Toronto","name":"Madhavi Malhotra","spiritual_name":"Madhavi Lata DD","status":"Former","stage":"Initiated","initiation_type":"Brahmin"},{"city":"Toronto","name":"Monil","spiritual_name":"","status":"Current","stage":"Aspiring","initiation_type":""},{"city":"Toronto","name":"Nikhil Gautam","spiritual_name":"Nityananda Das","status":"Current","stage":"Initiated","initiation_type":"Brahmin"},{"city":"Toronto","name":"Nikhil Sharma","spiritual_name":"","status":"Former","stage":"","initiation_type":""},{"city":"Toronto","name":"Nitai Charan Cappelletti","spiritual_name":"","status":"Former","stage":"Sheltered","initiation_type":""},{"city":"Toronto","name":"Oleksandr Domin","spiritual_name":"","status":"Former","stage":"","initiation_type":""},{"city":"Toronto","name":"Oleksandr Volkov","spiritual_name":"Prahlad Priya Das","status":"Former","stage":"Initiated","initiation_type":"Harinam"},{"city":"Toronto","name":"Om Patel","spiritual_name":"","status":"Current","stage":"Sheltered","initiation_type":""},{"city":"Toronto","name":"Patel Vatsal Vijyakumar","spiritual_name":"","status":"Current","stage":"","initiation_type":""},{"city":"Toronto","name":"Pratik Sachin Shinde","spiritual_name":"","status":"Former","stage":"Sheltered","initiation_type":""},{"city":"Toronto","name":"Rahoul","spiritual_name":"","status":"Current","stage":"","initiation_type":""},{"city":"Toronto","name":"Rajdeep Singh","spiritual_name":"","status":"Former","stage":"","initiation_type":""},{"city":"Toronto","name":"Rajni Desai","spiritual_name":"","status":"Former","stage":"","initiation_type":""},{"city":"Toronto","name":"Rishikesh Ganga Das","spiritual_name":"","status":"Former","stage":"","initiation_type":""},{"city":"Toronto","name":"Riva Pandya","spiritual_name":"Radhika Mangla DD","status":"Former","stage":"Initiated","initiation_type":"Harinam"},{"city":"Toronto","name":"Rohan Zala","spiritual_name":"","status":"Current","stage":"Sheltered","initiation_type":""},{"city":"Toronto","name":"Ryan Papineau","spiritual_name":"","status":"Former","stage":"","initiation_type":""},{"city":"Toronto","name":"Sarthak Singh","spiritual_name":"","status":"Current","stage":"Sheltered","initiation_type":""},{"city":"Toronto","name":"Shivani","spiritual_name":"","status":"Current","stage":"","initiation_type":""},{"city":"Toronto","name":"Shonna Brown","spiritual_name":"Annapurna DD","status":"Former","stage":"Initiated","initiation_type":"Harinam"},{"city":"Toronto","name":"Siama Villalta","spiritual_name":"Shakuntala DD","status":"Former","stage":"Initiated","initiation_type":"Harinam"},{"city":"Toronto","name":"Simran Thakur","spiritual_name":"Subhadra Devi Dasi","status":"Current","stage":"Initiated","initiation_type":"Brahmin"},{"city":"Toronto","name":"Sreyonshi","spiritual_name":"","status":"Former","stage":"Aspiring","initiation_type":""},{"city":"Toronto","name":"Tushar Arora","spiritual_name":"","status":"Former","stage":"","initiation_type":""},{"city":"Toronto","name":"Vatsal","spiritual_name":"","status":"Current","stage":"","initiation_type":""},{"city":"Toronto","name":"Vatsala Shandilya","spiritual_name":"Vishakha Devi Dasi","status":"Current","stage":"Initiated","initiation_type":"Brahmin"},{"city":"Toronto","name":"Venkatesh Marrapu","spiritual_name":"Vraj Balaka Das","status":"Current","stage":"Initiated","initiation_type":"Harinam"},{"city":"Toronto","name":"Vidhi Oza","spiritual_name":"","status":"Former","stage":"","initiation_type":""},{"city":"Toronto","name":"Vishesh Devgan","spiritual_name":"","status":"Current","stage":"Sheltered","initiation_type":""},{"city":"Toronto","name":"Vrinda Rana","spiritual_name":"","status":"Former","stage":"","initiation_type":""},{"city":"Toronto","name":"Vya Correia-Zambrano","spiritual_name":"Divya DD","status":"Former","stage":"Initiated","initiation_type":"Harinam"},{"city":"Toronto","name":"Yasmin","spiritual_name":"","status":"Former","stage":"","initiation_type":""},{"city":"Toronto","name":"Rhythm Pandya","spiritual_name":"","status":"Current","stage":"","initiation_type":""},{"city":"Toronto","name":"Gaurangi Musterer","spiritual_name":"","status":"Current","stage":"","initiation_type":""},{"city":"Toronto","name":"Ajay Senthuraman","spiritual_name":"Gopal Annada Das","status":"Not listed","stage":"Initiated","initiation_type":""},{"city":"Toronto","name":"Dushyant Rathore","spiritual_name":"Durgam Das","status":"Not listed","stage":"Initiated","initiation_type":""},{"city":"Toronto","name":"Viacheslav Katorets","spiritual_name":"Vaikuntha Priya Das","status":"Not listed","stage":"Initiated","initiation_type":""}]};
+const dash={colors:['var(--or)'],_d:{},_on:[],
+data(id){return DATA[id]?{status:'ok',data:DATA[id],columns:[]}:{status:'missing',data:[]}},
+onData(f){this._on.push(f)},
+draw(n,f){if(typeof f==='function'){this._d[n]=f;return}this._run(n)},
+_run(n){document.querySelectorAll('[data-draw="'+n+'"]').forEach(e=>{try{this._d[n]&&this._d[n](e)}catch(x){console.error(n,x)}})},
+_all(){this._on.forEach(f=>f());Object.keys(this._d).forEach(n=>this._run(n))}};
+window.addEventListener('load',()=>dash._all());
+let _t;window.addEventListener('resize',()=>{clearTimeout(_t);_t=setTimeout(()=>{dash._run('trend');dash._run('progdetail')},150)});
+</script>
+<script>
+const S={city:'Toronto',month:null,metric:'attendees',program:null,status:'all',stage:'all',q:''};
+const MI='JFMAMJJASOND',MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const PN={BYS:'Bhakti Yoga Studio',BYC:'Bhakti Yoga Circle',MP:'Meditation Party',DD:'Divine Dialogues',IKS:'ISKCON Kirtan Sanga',SLF:'Saturday Love Feast',SK:'Sankirtan'};
+const fmt=d3.format(',');const mlabel=m=>MN[+m.slice(5)-1]+' '+m.slice(0,4);
+const rows=id=>{const g=dash.data(id);return g.status==='ok'?g.data:null};
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function base(){const P=rows('programs'),M=rows('months'),H=rows('people');if(!P||!M||!H)return null;
+const pc=P.filter(r=>r.city===S.city),mc=M.filter(r=>r.city===S.city),hc=H.filter(r=>r.city===S.city);
+const months=[...new Set(pc.concat(mc).map(r=>r.month))].sort();
+if(!S.month||!months.includes(S.month))S.month=months[months.length-1]||null;
+const tot={};for(const r of pc)tot[r.program]=(tot[r.program]||0)+(+r.attendees||0);
+const progs=Object.keys(tot).sort((a,b)=>tot[b]-tot[a]);
+if(!S.program||!progs.includes(S.program))S.program=progs[0]||null;
+return {pc,mc,hc,months,progs,tot}}
+function series(b,prog){const by={};for(const m of b.months)by[m]={att:0,ev:0,books:null,sb:null,res:null,has:false};
+for(const r of b.pc){if(prog&&r.program!==prog)continue;const o=by[r.month];o.has=true;o.att+=+r.attendees||0;o.ev+=+r.events||0;if(prog&&r.books!=null)o.books=(o.books||0)+r.books}
+for(const r of b.mc){const o=by[r.month];o.sb=r.sb_sets;o.res=r.residents;if(!prog)o.books=r.books}return by}
+function bars(box,b,by,get,sel,color,pick){const w=Math.max(280,box.clientWidth||320),h=200,mg={t:18,r:6,b:28,l:30};
+const x=d3.scaleBand(d3.range(12),[mg.l,w-mg.r]).padding(0.25);
+const vs=b.months.map(q=>get(by[q])||0);const y=d3.scaleLinear([0,Math.max(1,d3.max(vs))*1.1],[h-mg.b,mg.t]).nice();
+const svg=d3.create('svg').attr('viewBox',`0 0 ${w} ${h}`);
+const tx=s=>s.style('fill','var(--cds-text-secondary)').style('font-size','11px');
+svg.append('g').selectAll('line').data(y.ticks(4)).join('line').attr('x1',mg.l).attr('x2',w-mg.r).attr('y1',y).attr('y2',y).style('stroke','var(--cds-chart-grid)');
+tx(svg.append('g').selectAll('text').data(y.ticks(4)).join('text').attr('x',mg.l-5).attr('y',y).attr('dy','0.32em').attr('text-anchor','end').text(d=>d));
+const last=b.months[b.months.length-1];
+for(let i=0;i<12;i++){const q='2026-'+String(i+1).padStart(2,'0'),cx=x(i)+x.bandwidth()/2,o=by[q];
+tx(svg.append('text').attr('x',cx).attr('y',h-10).attr('text-anchor','middle').text(MI[i]));
+if(o){const v=get(o);const r=svg.append('rect').attr('x',x(i)).attr('width',x.bandwidth()).attr('y',y(v||0)).attr('height',Math.max(0,y(0)-y(v||0))).attr('rx',3)
+.style('fill',q===sel?color:`color-mix(in srgb, ${color} 38%, transparent)`);
+if(pick){r.style('cursor','pointer').on('click',()=>pick(q))}
+if(v!=null)tx(svg.append('text').attr('x',cx).attr('y',y(v)-4).attr('text-anchor','middle').text(fmt(v)))}
+else if(q<last)tx(svg.append('text').attr('x',cx).attr('y',h-mg.b-6).attr('text-anchor','middle').text('n/r'))}
+box.replaceChildren(svg.node())}
+function redraw(){vis();['monthsel','hero','monthcard','trend','monthly','progchips','progdetail','pstats','plist'].forEach(n=>dash.draw(n))}
+function vis(){const has=(rows('programs')||[]).some(r=>r.city===S.city);
+const b=document.getElementById('body'),e=document.getElementById('empty');if(b)b.hidden=!has;if(e)e.hidden=has;
+document.querySelectorAll('#cities .chip').forEach(c=>c.classList.toggle('on',c.dataset.city===S.city));
+document.querySelectorAll('#metrics .seg').forEach(c=>c.classList.toggle('on',c.dataset.metric===S.metric));
+document.querySelectorAll('#pstatus .chip').forEach(c=>c.classList.toggle('on',c.dataset.status===S.status));
+document.querySelectorAll('#pstage .chip').forEach(c=>c.classList.toggle('on',c.dataset.stage===S.stage))}
+document.querySelectorAll('#cities .chip').forEach(c=>c.addEventListener('click',()=>{S.city=c.dataset.city;S.month=null;S.program=null;redraw()}));
+document.querySelectorAll('#metrics .seg').forEach(c=>c.addEventListener('click',()=>{S.metric=c.dataset.metric;vis();dash.draw('trend')}));
+document.querySelectorAll('#pstatus .chip').forEach(c=>c.addEventListener('click',()=>{S.status=c.dataset.status;vis();dash.draw('plist')}));
+document.querySelectorAll('#pstage .chip').forEach(c=>c.addEventListener('click',()=>{S.stage=c.dataset.stage;vis();dash.draw('plist')}));
+const pq=document.getElementById('pq');if(pq)pq.addEventListener('input',()=>{S.q=pq.value;dash.draw('plist')});
+dash.onData(vis);
+dash.draw('monthsel',sel=>{const b=base();sel.replaceChildren();if(!b)return;for(const x of b.months)sel.append(new Option(mlabel(x),x));sel.value=S.month||'';sel.onchange=()=>{S.month=sel.value;redraw()}});
+dash.draw('hero',box=>{const b=base();box.replaceChildren();if(!b||!b.months.length)return;const s=series(b,null),ms=b.months;
+const att=d3.sum(ms,m=>s[m].att),bk=d3.sum(ms,m=>s[m].books||0),sb=d3.sum(ms,m=>s[m].sb||0),cur=b.hc.filter(p=>p.status==='Current').length;
+const cards=[['a','Living here now',cur,'per the residents sheet'],['c','People on record',b.hc.length,'living here and past'],['b','Attendance',fmt(att),'visits, '+MN[+ms[0].slice(5)-1]+' to '+MN[+ms[ms.length-1].slice(5)-1]],['d','Books',fmt(bk),'plus '+sb+' Bhagavatam sets']];
+for(const [c,l,n,s2] of cards){const t=el('div','tile '+c);t.append(el('span','l',l),el('span','n',n),el('span','s',s2));box.append(t)}});
+dash.draw('monthcard',box=>{const b=base();box.replaceChildren();if(!b||!S.month)return;const o=series(b,null)[S.month];
+const cs=[[fmt(o.att),'attendance'],[o.ev,'events'],[o.books==null?'—':fmt(o.books),'books'],[o.sb==null?'—':o.sb,'Bhagavatam sets'],[o.res==null?'—':o.res,'residents (report)']];
+for(const [n,l] of cs){const c=el('div','cell');c.append(el('b',null,n),el('span',null,l));box.append(c)}});
+dash.draw('trend',box=>{const b=base();if(!b||!S.month){box.textContent='—';return}const by=series(b,null);
+const g={attendees:o=>o.att,events:o=>o.ev,books:o=>o.books,residents:o=>o.res}[S.metric];
+bars(box,b,by,g,S.month,'var(--or)',q=>{S.month=q;redraw()})});
+dash.draw('monthly',tb=>{const b=base();tb.replaceChildren();if(!b)return;const by=series(b,null);
+for(const q of b.months){const o=by[q],tr=el('tr'),c=t=>tr.append(el('td',null,t));c(mlabel(q));c(o.ev);c(fmt(o.att));c(o.ev?(o.att/o.ev).toFixed(1):'—');c(o.books==null?'—':fmt(o.books));c(o.res==null?'—':o.res);tb.append(tr)}});
+dash.draw('progchips',box=>{const b=base();box.replaceChildren();if(!b)return;for(const p of b.progs){const c=el('button'+'','');c.type='button';c.className='pc'+(p===S.program?' on':'');c.setAttribute('aria-pressed',p===S.program);c.append(el('span','pcn',PN[p]||p),el('span','pcv',fmt(b.tot[p])));c.onclick=()=>{S.program=p;dash.draw('progchips');dash.draw('progdetail')};box.append(c)}});
+dash.draw('progdetail',box=>{const b=base();box.replaceChildren();if(!b||!S.program)return;const by=series(b,S.program),ms=b.months.filter(m=>by[m].has);
+const att=d3.sum(ms,m=>by[m].att),ev=d3.sum(ms,m=>by[m].ev),best=ms.slice().sort((a,c)=>by[c].att-by[a].att)[0];
+box.append(el('h3',null,PN[S.program]||S.program));
+const cells=el('div','cells');cells.style.margin='10px 0';
+for(const [n,l] of [[fmt(att),'attendance'],[ev,'events'],[ev?(att/ev).toFixed(1):'—','per event'],[best?MN[+best.slice(5)-1]:'—','best month']]){const c=el('div','cell');c.append(el('b',null,n),el('span',null,l));cells.append(c)}
+box.append(cells);const ch=el('div','chart');box.append(ch);bars(ch,b,by,o=>o.att,null,'var(--tx)',null);
+const sc=el('div','scroll'),t=el('table'),th=el('thead'),hr=el('tr');for(const h of ['Month','Events','Attendance','Per event','Books'])hr.append(el('th',null,h));th.append(hr);t.append(th);
+const tb=el('tbody');for(const q of ms){const o=by[q],tr=el('tr');for(const v of [mlabel(q),o.ev,fmt(o.att),o.ev?(o.att/o.ev).toFixed(1):'—',o.books==null?'—':o.books])tr.append(el('td',null,v));tb.append(tr)}
+t.append(tb);sc.append(t);box.append(sc)});
+dash.draw('pstats',box=>{const b=base();box.replaceChildren();if(!b)return;const H=b.hc,n=f=>H.filter(f).length;
+const cs=[[n(p=>p.status==='Current'),'living here'],[n(p=>p.status==='Former'),'past residents'],[n(p=>p.stage==='Initiated'),'initiated'],[n(p=>p.stage==='Sheltered'),'sheltered'],[n(p=>p.stage==='Aspiring'),'aspiring']];
+for(const [x,l] of cs){const c=el('div','cell');c.append(el('b',null,x),el('span',null,l));box.append(c)}});
+dash.draw('plist',box=>{const b=base();box.replaceChildren();if(!b)return;let L=b.hc.slice();
+if(S.status!=='all')L=L.filter(p=>p.status===S.status);if(S.stage!=='all')L=L.filter(p=>p.stage===S.stage);
+const q=S.q.trim().toLowerCase();if(q)L=L.filter(p=>(p.name+' '+(p.spiritual_name||'')).toLowerCase().includes(q));
+const ord={Current:0,Former:1};L.sort((a,c)=>(ord[a.status]??2)-(ord[c.status]??2)||a.name.localeCompare(c.name));
+box.append(el('p','sub','Showing '+L.length+' of '+b.hc.length));
+for(const p of L){const r=el('div','person'),w=el('div','who');w.append(el('div','nm',p.name));
+const sn=[p.spiritual_name,p.initiation_type].filter(Boolean).join(' · ');if(sn)w.append(el('div','sn',sn));
+const bd=el('div','badges');const cl={Current:'cur',Former:'for'}[p.status]||'nl';bd.append(el('span','bd '+cl,p.status==='Current'?'Living here':p.status==='Former'?'Past':'Status not listed'));
+if(p.stage)bd.append(el('span','bd '+{Initiated:'ini',Sheltered:'shl',Aspiring:'asp'}[p.stage],p.stage));r.append(w,bd);box.append(r)}
+if(!L.length)box.append(el('p','empty','No one matches these filters.'))});
+</script>
+
+
+
+
+
+</body></html>
+
